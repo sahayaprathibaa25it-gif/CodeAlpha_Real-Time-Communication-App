@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ConnectMeet</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h2>💙 ConnectMeet</h2>
+    <span>Welcome, {{ username }}</span>
+    <a href="/logout">Logout</a>
+</header>
+
+<main>
+    <h2>Real-Time Meeting Room</h2>
+
+    <div class="room-controls">
+        <input id="roomInput" placeholder="Enter meeting room ID">
+        <button onclick="joinMeeting()">Join Meeting</button>
+        <button onclick="leaveMeeting()">Leave Meeting</button>
+    </div>
+
+    <p id="meetingStatus">Not connected</p>
+
+    <h3>Video Conference</h3>
+
+    <div id="videoGrid">
+        <video id="localVideo" autoplay muted playsinline></video>
+    </div>
+
+    <div class="controls">
+        <button onclick="startCamera()">🎥 Camera</button>
+        <button onclick="toggleMic()">🎤 Mic</button>
+        <button onclick="shareScreen()">🖥 Share Screen</button>
+    </div>
+
+    <hr>
+
+    <h3>File Sharing</h3>
+    <input type="file" id="fileInput">
+    <button onclick="uploadFile()">Upload File</button>
+    <div id="fileResult"></div>
+
+    <hr>
+
+    <h3>Collaborative Whiteboard</h3>
+    <canvas id="whiteboard" width="800" height="350"></canvas>
+
+    <button onclick="clearBoard()">Clear Board</button>
+
+    <hr>
+
+    <h3>Meeting Chat</h3>
+    <div id="chatMessages"></div>
+
+    <input id="chatInput" placeholder="Write a message">
+    <button onclick="sendMessage()">Send</button>
+
+</main>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="/static/script.js"></script>
+
+</body>
+</html>
